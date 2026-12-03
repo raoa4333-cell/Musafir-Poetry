@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170d13">
+<title>مسافر | شاعر علی رضا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100b0f;--panel:#1b1118;--panel2:#241720;--line:#49303d;--text:#f5eaf0;--muted:#c1aab5;--accent:#a34e6b;--accent2:#d28ba5;--danger:#b84d58}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#281722 0,#100b0f 42%);color:var(--text);font-family:"Noto Nastaliq Urdu",serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{padding:30px 18px 20px;text-align:center;border-bottom:1px solid var(--line);background:#160e14}
+.brand{font-size:34px;color:#f4dce6;margin:0}.byline{color:var(--accent2);font-size:14px;margin:0}
+.wrap{max-width:850px;margin:auto;padding:18px}
+h2{font-size:22px;font-weight:600;margin:12px 0;color:#f1d5e0}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.tile,.card,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px}
+.tile{padding:18px 12px;text-align:center;color:var(--text);font-size:19px}
+.tile:active,button:active{transform:scale(.99)}.tile small{display:block;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+input,textarea,select{width:100%;background:#100b0f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+textarea{min-height:190px;line-height:2.2;resize:vertical}
+.btn{border:1px solid var(--line);background:#33202b;color:var(--text);border-radius:10px;padding:9px 15px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.danger{background:#51232b;border-color:#85404b}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{padding:14px;margin:10px 0}
+.item-title{font-size:20px;color:#f2d4df;margin:0 0 8px}
+.preview{white-space:pre-wrap;line-height:2.2;color:#e9dce2;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.poem{white-space:pre-wrap;text-align:center;line-height:2.6;font-size:20px;padding:15px 5px}
+.hidden{display:none!important}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
+#status{padding:8px 10px;border-radius:9px;background:#21151d;color:var(--muted);font-size:13px}
+label{display:block;color:#e8cbd7;margin:12px 0 5px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(min-width:600px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding:25px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">مسافر</p>
+  <p class="byline">شاعر • علی رضا | بہاولنگر</p>
+</header>
+<main class="wrap">
+  <div id="status">ڈیٹا بیس سے رابطہ ہو رہا ہے…</div>
+  <section id="home">
+    <h2>آپ کے کلام کی دنیا</h2>
+    <div class="nav">
+      <button class="tile" onclick="showCategory('غزلیں')">غزلیں<small>غزلوں کا مجموعہ</small></button>
+      <button class="tile" onclick="showCategory('نظمیں')">نظمیں<small>نظموں کا مجموعہ</small></button>
+      <button class="tile" onclick="showCategory('اشعار')">اشعار<small>منتخب اشعار</small></button>
+      <button class="tile" onclick="showCategory('بیانِ کیفیت')">بیانِ کیفیت<small>احساسات و تحریریں</small></button>
+    </div>
+    <div class="toolbar">
+      <input id="search" placeholder="عنوان یا شعر تلاش کریں…" oninput="searchWorks(this.value)">
+    </div>
+    <div id="searchResults"></div>
+    <div class="panel" style="padding:14px;margin-top:16px">
+      <h2 style="margin-top:0">مسافر کے بارے میں</h2>
+      <p class="preview" style="font-size:15px">یہاں صرف شاعر علی رضا کا اصل کلام پیش کیا جاتا ہے۔ ہر لفظ اپنی اصل صورت میں محفوظ رکھنے کی کوشش کی گئی ہے۔</p>
+    </div>
+  </section>
+  <section id="listing" class="hidden">
+    <div class="row"><button class="btn" onclick="goHome()">← واپس</button><h2 id="listHeading"></h2></div>
+    <div id="listItems"></div>
+  </section>
+  <section id="detail" class="hidden">
+    <button class="btn" onclick="backToList()">← فہرست</button>
+    <article class="card" style="margin-top:14px">
+      <h2 id="detailTitle" class="item-title" style="text-align:center"></h2>
+      <div id="detailText" class="poem"></div>
+      <div class="row">
+        <button class="btn" onclick="bookmarkCurrent()">♡ محفوظ کریں</button>
+        <button class="btn" onclick="shareCurrent()">شیئر کریں</button>
+      </div>
+    </article>
+  </section>
+  <section id="bookmarks" class="hidden">
+    <div class="row"><button class="btn" onclick="goHome()">← واپس</button><h2>محفوظ کلام</h2></div>
+    <div id="bookmarkItems"></div>
+  </section>
+  <section id="profile" class="hidden">
+    <button class="btn" onclick="goHome()">← واپس</button>
+    <h2>پروفائل</h2>
+    <div class="card"><h2>شاعر • علی رضا</h2><p class="muted">بہاولنگر، پاکستان</p>
+      <button class="btn" onclick="showLogin()">ایڈمن لاگ اِن</button>
+    </div>
+    <div id="adminPanel" class="card hidden">
+      <h2>ایڈمن پینل</h2>
+      <p class="muted">یہ سہولت صرف مجاز منتظم کے لیے ہے۔</p>
+      <label>عنوان</label><input id="workTitle" placeholder="کلام کا عنوان">
+      <label>قسم</label><select id="workCategory"><option>غزلیں</option><option>نظمیں</option><option>اشعار</option><option>بیانِ کیفیت</option></select>
+      <label>مکمل شاعری</label><textarea id="workText" placeholder="اپنا اصل کلام یہاں لکھیں…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" onclick="saveWork()">محفوظ کریں</button><button class="btn" onclick="clearEditor()">نیا کلام</button></div>
+      <hr><h2>کلام میں ترمیم یا حذف</h2><div id="adminItems"></div>
+      <button class="btn danger" onclick="logoutAdmin()">لاگ آؤٹ</button>
+    </div>
+    <div id="loginPanel" class="card hidden">
+      <h2>ایڈمن لاگ اِن</h2>
+      <label>ای میل</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ای میل">
+      <label>پاس ورڈ</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="پاس ورڈ">
+      <button class="btn primary" style="margin-top:12px" onclick="loginAdmin()">لاگ اِن</button>
+      <p id="loginError" class="muted"></p>
+    </div>
+  </section>
+</main>
+<footer>مسافر — شاعر علی رضا</footer>
+<nav style="position:sticky;bottom:0;background:#160e14;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px">
+  <button class="btn" onclick="goHome()">⌂ ہوم</button>
+  <button class="btn" onclick="showBookmarks()">♡ محفوظ</button>
+  <button class="btn" onclick="showProfile()">◉ پروفائل</button>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCePZxto8Y3m8_9TjaainW5xsWmOTHzJWA",
+  authDomain: "lafz-e-ali.firebaseapp.com",
+  databaseURL: "https://lafz-e-ali-default-rtdb.firebaseio.com",
+  projectId: "lafz-e-ali",
+  storageBucket: "lafz-e-ali.firebasestorage.app",
+  messagingSenderId: "224875589298",
+  appId: "1:224875589298:web:9a84f9e4d4a068da9163ab"
+};
+const ADMIN_UID = "nosbnXK5FsT3BvxxN6ZoNCQVE3D2";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+let allData = {};
+let currentCategory = "غزلیں";
+let currentWork = null;
+let editing = null;
+let currentUser = null;
+const $ = id => document.getElementById(id);
+const categories = ["غزلیں","نظمیں","اشعار","بیانِ کیفیت"];
+function setStatus(t){$("status").textContent=t}
+function safeArray(v){return Array.isArray(v)?v:(v&&typeof v==="object"?Object.values(v):[])}
+function normalize(){
+  const root=allData.ali_data||{};
+  categories.forEach(c=>{if(!root[c])root[c]=[];root[c]=safeArray(root[c]).map((x,i)=>({...x,_index:i,_category:c})).filter(x=>x&&typeof x==="object")});
+  allData.ali_data=root;
+}
+function renderHome(){["listing","detail","bookmarks","profile"].forEach(x=>$(x).classList.add("hidden"));$("home").classList.remove("hidden")}
+function goHome(){renderHome()}
+function showCategory(cat){
+ currentCategory=cat;$("home").classList.add("hidden");$("detail").classList.add("hidden");$("bookmarks").classList.add("hidden");$("profile").classList.add("hidden");$("listing").classList.remove("hidden");$("listHeading").textContent=cat;renderList();
+}
+function renderList(){
+ const arr=safeArray((allData.ali_data||{})[currentCategory]);const box=$("listItems");box.innerHTML="";
+ if(!arr.length){box.innerHTML='<p class="muted">اس حصے میں ابھی کوئی کلام شامل نہیں۔</p>';return}
+ arr.forEach((w,i)=>{const b=document.createElement("button");b.className="card";b.style.cssText="display:block;width:100%;text-align:right;color:inherit";b.innerHTML='<div class="item-title"></div><div class="preview muted"></div>';b.querySelector(".item-title").textContent=w.title||"بلا عنوان";b.querySelector(".preview").textContent=(w.text||"").slice(0,100);b.onclick=()=>openWork(currentCategory,i);box.appendChild(b)})
+}
+function openWork(cat,i){
+ const w=safeArray((allData.ali_data||{})[cat])[i];if(!w)return;currentWork={...w,_category:cat,_index:i};
+ $("home").classList.add("hidden");$("listing").classList.add("hidden");$("detail").classList.remove("hidden");
+ $("detailTitle").textContent=w.title||"بلا عنوان";$("detailText").textContent=w.text||"";
+}
+function backToList(){showCategory(currentCategory)}
+function searchWorks(q){
+ const box=$("searchResults");box.innerHTML="";if(!q.trim())return;
+ categories.forEach(cat=>safeArray((allData.ali_data||{})[cat]).forEach((w,i)=>{if(((w.title||"")+" "+(w.text||"")).toLowerCase().includes(q.toLowerCase())){const b=document.createElement("button");b.className="card";b.style.cssText="display:block;width:100%;text-align:right;color:inherit";b.textContent=(w.title||"بلا عنوان")+" — "+cat;b.onclick=()=>{currentCategory=cat;openWork(cat,i)};box.appendChild(b)}}))
+}
+function getBookmarks(){try{return JSON.parse(localStorage.getItem("musafirBookmarks")||"[]")}catch(e){return[]}}
+function bookmarkCurrent(){if(!currentWork)return;const a=getBookmarks();const key=currentWork._category+"|"+currentWork.title;if(!a.includes(key))a.push(key);localStorage.setItem("musafirBookmarks",JSON.stringify(a));alert("کلام محفوظ ہو گیا۔")}
+function showBookmarks(){
+ $("home").classList.add("hidden");$("listing").classList.add("hidden");$("detail").classList.add("hidden");$("profile").classList.add("hidden");$("bookmarks").classList.remove("hidden");
+ const box=$("bookmarkItems");box.innerHTML="";getBookmarks().forEach(key=>{const [cat,title]=key.split("|");const i=safeArray((allData.ali_data||{})[cat]).findIndex(w=>w.title===title);if(i>=0){const b=document.createElement("button");b.className="card";b.style.cssText="display:block;width:100%;text-align:right;color:inherit";b.textContent=title;b.onclick=()=>{currentCategory=cat;openWork(cat,i)};box.appendChild(b)}})
+}
+async function shareCurrent(){if(!currentWork)return;const text=(currentWork.title||"")+"\\n\\n"+(currentWork.text||"")+"\\n\\nشاعر: علی رضا";if(navigator.share){try{await navigator.share({text})}catch(e){}}else{try{await navigator.clipboard.writeText(text);alert("کلام کاپی ہو گیا۔")}catch(e){alert(text)}}}
+function showProfile(){["home","listing","detail","bookmarks"].forEach(x=>$(x).classList.add("hidden"));$("profile").classList.remove("hidden")}
+function showLogin(){$("loginPanel").classList.remove("hidden");$("adminPanel").classList.add("hidden")}
+function loginAdmin(){
+ const email=$("adminEmail").value.trim(),pass=$("adminPassword").value;
+ auth.signInWithEmailAndPassword(email,pass).then(c=>{if(c.user.uid!==ADMIN_UID){auth.signOut();throw new Error("یہ اکاؤنٹ ایڈمن کے لیے مجاز نہیں۔")} $("loginPanel").classList.add("hidden");$("adminPanel").classList.remove("hidden");renderAdmin()}).catch(e=>$("loginError").textContent=e.message)
+}
+function logoutAdmin(){auth.signOut();$("adminPanel").classList.add("hidden");$("loginPanel").classList.add("hidden")}
+auth.onAuthStateChanged(user=>{currentUser=user;if(user&&user.uid===ADMIN_UID){$("loginPanel").classList.add("hidden");$("adminPanel").classList.remove("hidden");renderAdmin()}else{$("adminPanel").classList.add("hidden")}});
+function clearEditor(){editing=null;$("workTitle").value="";$("workText").value="";$("workCategory").value="غزلیں"}
+function renderAdmin(){
+ const box=$("adminItems");box.innerHTML="";
+ categories.forEach(cat=>safeArray((allData.ali_data||{})[cat]).forEach((w,i)=>{const row=document.createElement("div");row.className="card";const title=document.createElement("div");title.textContent=(w.title||"بلا عنوان")+" ("+cat+")";const edit=document.createElement("button");edit.className="btn";edit.textContent="ترمیم";edit.onclick=()=>{editing={cat,i};$("workTitle").value=w.title||"";$("workText").value=w.text||"";$("workCategory").value=cat;window.scrollTo({top:0,behavior:"smooth"})};const del=document.createElement("button");del.className="btn danger";del.textContent="حذف";del.onclick=()=>deleteWork(cat,i);row.append(title,edit,del);box.appendChild(row)}))
+}
+async function saveWork(){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){alert("ایڈمن لاگ اِن ضروری ہے۔");return}
+ const title=$("workTitle").value.trim(),text=$("workText").value.trim(),cat=$("workCategory").value;
+ if(!title||!text){alert("عنوان اور مکمل کلام درج کریں۔");return}
+ try{
+  const ref=db.ref("ali_data/"+cat);const snap=await ref.once("value");let arr=safeArray(snap.val());
+  if(editing){if(editing.cat!==cat){const oldRef=db.ref("ali_data/"+editing.cat);let old=safeArray((await oldRef.once("value")).val());old.splice(editing.i,1);await oldRef.set(old);arr.push({title,text})}else{arr[editing.i]={title,text}}}
+  else arr.push({title,text});
+  await ref.set(arr);clearEditor();await loadData();renderAdmin();alert("کلام محفوظ ہو گیا۔")
+ }catch(e){alert("محفوظ نہیں ہو سکا: "+e.message)}
+}
+async function deleteWork(cat,i){
+ if(!confirm("کیا آپ واقعی یہ کلام حذف کرنا چاہتے ہیں؟"))return;
+ try{let arr=safeArray((await db.ref("ali_data/"+cat).once("value")).val());arr.splice(i,1);await db.ref("ali_data/"+cat).set(arr);await loadData();renderAdmin()}catch(e){alert("حذف نہیں ہو سکا: "+e.message)}
+}
+async function loadData(){
+ try{const snap=await db.ref("ali_data").once("value");allData={ali_data:snap.val()||{}};normalize();setStatus("شاعری لوڈ ہو گئی۔");if(!$("listing").classList.contains("hidden"))renderList();if(currentUser&&currentUser.uid===ADMIN_UID)renderAdmin()}
+ catch(e){setStatus("ڈیٹا لوڈ نہیں ہو سکا: "+e.message+" — Firebase Rules چیک کریں۔")}
+}
+loadData();
+</script>
+</body>
+</html>
